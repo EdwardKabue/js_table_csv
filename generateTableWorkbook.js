@@ -25,15 +25,13 @@ function downloadCSVFile(csv_data) {
 }
 
 function getWorkbook(evt){
-    console.log(evt.target.tagName);
-
-    //get tagname of the event object
-    if(evt.target.tagName === "TABLE"){    	
+    //check if element to which the event handler has been attached is a table element
+    if(evt.currentTarget.tagName == "TABLE"){    	
 	    // Variable to store the final csv data
 	    let csv_data = [];
 
 	    // Get each row data
-	    let rows = evt.target.getElementsByTagName('tr');
+	    let rows = evt.currentTarget.getElementsByTagName('tr');
 	    for (let i = 0; i < rows.length; i++) {
 
 		// Get each column data
@@ -58,6 +56,7 @@ function getWorkbook(evt){
     }
 }
 
+//Register click event for all tables 
 for (let index = 0; index < tables.length; index++) {
     tables[index].onclick = getWorkbook;
 }
